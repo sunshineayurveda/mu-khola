@@ -1,0 +1,6 @@
+{
+  "name": "Sunshine Ayurveda",
+  "description": "સનશાઇન આયુર્વેદ — વ્યક્તિગત પરામર્શ, પંચકર્મ ચિકિત્સા, શુદ્ધ ઔષધીય યોગો અને વોટ્સએપ સંપર્ક સાથે ગુજરાતી આયુર્વેદિક વેલનેસ લેન્ડિંગ પેજ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
