@@ -902,65 +902,140 @@
 
     var grid = document.getElementById('productsGrid');
     if (!grid) return;
+    productTrackEl = grid;
 
-    grid.innerHTML = c.products
-      .map(function (p) {
-        return (
-          '<article class="product-card' +
-          (p.best ? ' is-best' : '') +
-          '">' +
-          '<div class="product-top-badge">' +
-          escapeHtml(p.badge) +
-          '</div>' +
-          '<div class="product-photo-wrap">' +
-          '<img src="' +
-          p.image +
-          '" alt="' +
-          escapeHtml(p.title) +
-          '" class="product-photo" loading="lazy" />' +
-          '</div>' +
-          '<div class="product-body">' +
-          '<h3 class="product-title">' +
-          escapeHtml(p.title) +
-          '</h3>' +
-          '<p class="product-subtitle">' +
-          escapeHtml(p.subtitle) +
-          '</p>' +
-          '<ul class="product-points">' +
-          p.points
-            .map(function (pt) {
-              return (
-                '<li><span class="dot-check">&#10004;</span><span>' +
-                escapeHtml(pt) +
-                '</span></li>'
-              );
-            })
-            .join('') +
-          '</ul>' +
-          '<div class="mrp-line">' +
-          escapeHtml(c.mrpPrefix) +
-          '₹' +
-          p.mrp.toLocaleString('en-IN') +
-          '</div>' +
-          '<div class="dual-price-grid">' +
-          '<div class="price-box price-box-advance">' +
-          '<span class="price-box-label">' +
-          escapeHtml(c.advanceLabel) +
-          '</span>' +
-          '<span class="price-box-value">₹' +
-          p.advancePrice.toLocaleString('en-IN') +
-          '</span></div>' +
-          '<div class="price-box price-box-cod">' +
-          '<span class="price-box-label">COD</span>' +
-          '<span class="price-box-value">₹' +
-          p.codPrice.toLocaleString('en-IN') +
-          '</span></div>' +
-          '</div>' +
-          '</div>' +
-          '</article>'
-        );
-      })
-      .join('');
+    var buildCard = function (p, isDup) {
+      return (
+        '<article class="product-card' +
+        (p.best ? ' is-best' : '') +
+        (isDup ? ' product-card-dup' : '') +
+        '"' +
+        (isDup ? ' aria-hidden="true"' : '') +
+        '>' +
+        '<div class="product-top-badge">' +
+        escapeHtml(p.badge) +
+        '</div>' +
+        '<div class="product-photo-wrap">' +
+        '<img src="' +
+        p.image +
+        '" alt="' +
+        escapeHtml(p.title) +
+        '" class="product-photo" loading="lazy" />' +
+        '</div>' +
+        '<div class="product-body">' +
+        '<h3 class="product-title">' +
+        escapeHtml(p.title) +
+        '</h3>' +
+        '<p class="product-subtitle">' +
+        escapeHtml(p.subtitle) +
+        '</p>' +
+        '<ul class="product-points">' +
+        p.points
+          .map(function (pt) {
+            return (
+              '<li><span class="dot-check">&#10004;</span><span>' +
+              escapeHtml(pt) +
+              '</span></li>'
+            );
+          })
+          .join('') +
+        '</ul>' +
+        '<div class="mrp-line">' +
+        escapeHtml(c.mrpPrefix) +
+        '₹' +
+        p.mrp.toLocaleString('en-IN') +
+        '</div>' +
+        '<div class="dual-price-grid">' +
+        '<div class="price-box price-box-advance">' +
+        '<span class="price-box-label">' +
+        escapeHtml(c.advanceLabel) +
+        '</span>' +
+        '<span class="price-box-value">₹' +
+        p.advancePrice.toLocaleString('en-IN') +
+        '</span></div>' +
+        '<div class="price-box price-box-cod">' +
+        '<span class="price-box-label">COD</span>' +
+        '<span class="price-box-value">₹' +
+        p.codPrice.toLocaleString('en-IN') +
+        '</span></div>' +
+        '</div>' +
+        '</div>' +
+        '</article>'
+      );
+    };
+
+    var originals = c.products.map(function (p) {
+      return buildCard(p, false);
+    });
+    var duplicates = c.products.map(function (p) {
+      return buildCard(p, true);
+    });
+    grid.innerHTML = originals.concat(duplicates).join('');
+    productScrollFloat = 0;
+    grid.scrollLeft = 0;
+  }
+
+  var productTrackEl = null;
+  var productRafId = null;
+  var productScrollFloat = 0;
+  var productLastTime = 0;
+  var productHoverPaused = false;
+  var productManualPause = false;
+  var productResumeTimer = null;
+
+  function getProductLoopWidth() {
+    if (!productTrackEl) return 0;
+    var count = COPY[state.lang].products.length;
+    var first = productTrackEl.children[0];
+    var loopStart = productTrackEl.children[count];
+    if (first && loopStart && loopStart.offsetLeft > first.offsetLeft) {
+      return loopStart.offsetLeft - first.offsetLeft;
+    }
+    return 0;
+  }
+
+  function productAutoStep(now) {
+    var dt = Math.min(0.05, Math.max(0, (now - productLastTime) / 1000));
+    productLastTime = now;
+
+    if (
+      productTrackEl &&
+      !productHoverPaused &&
+      !productManualPause &&
+      !isAnyModalOpen()
+    ) {
+      var loopWidth = getProductLoopWidth();
+      if (loopWidth > 0 && productTrackEl.scrollWidth > productTrackEl.clientWidth + 8) {
+        productScrollFloat += 26 * dt;
+        if (productScrollFloat >= loopWidth) {
+          productScrollFloat -= loopWidth;
+        }
+        productTrackEl.scrollLeft = productScrollFloat;
+      }
+    }
+
+    productRafId = window.requestAnimationFrame(productAutoStep);
+  }
+
+  function startProductAutoScroll() {
+    if (productRafId) window.cancelAnimationFrame(productRafId);
+    productLastTime = performance.now();
+    productRafId = window.requestAnimationFrame(productAutoStep);
+  }
+
+  function pauseProductBriefly(ms) {
+    productManualPause = true;
+    if (productResumeTimer) window.clearTimeout(productResumeTimer);
+    productResumeTimer = window.setTimeout(function () {
+      if (productTrackEl) {
+        var lw = getProductLoopWidth();
+        if (lw > 0 && productTrackEl.scrollLeft >= lw) {
+          productTrackEl.scrollLeft = productTrackEl.scrollLeft % lw;
+        }
+        productScrollFloat = productTrackEl.scrollLeft;
+      }
+      productManualPause = false;
+    }, ms || 1200);
   }
 
   function renderVideoReviews() {
@@ -1510,6 +1585,26 @@
       });
     }
 
+    // Products Horizontal Auto-Scroll Pause/Resume on Hover & Touch
+    var prodTrack = document.getElementById('productsGrid');
+    if (prodTrack) {
+      prodTrack.addEventListener('mouseenter', function () {
+        productHoverPaused = true;
+      });
+      prodTrack.addEventListener('mouseleave', function () {
+        productScrollFloat = prodTrack.scrollLeft;
+        productHoverPaused = false;
+      });
+      prodTrack.addEventListener('touchstart', function () {
+        if (productResumeTimer) window.clearTimeout(productResumeTimer);
+        productHoverPaused = true;
+      }, { passive: true });
+      prodTrack.addEventListener('touchend', function () {
+        productHoverPaused = false;
+        pauseProductBriefly(1200);
+      }, { passive: true });
+    }
+
     // Quick Order Form (Name, Phone Number, Product Only -> WhatsApp)
     var quickForm = document.getElementById('quickOrderForm');
     if (quickForm) {
@@ -1645,4 +1740,5 @@
   renderAll();
   startOfferTimer();
   startPhotoAutoScroll();
+  startProductAutoScroll();
 })();
