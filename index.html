@@ -73,29 +73,46 @@
           </div>
         </section>
 
-        <!-- Simple Direct Hero Banner (NO duplicate product prices/cards here — ONLY Order Now button) -->
+        <!-- Image-Only Auto-Scrolling Banner Slider (5 seconds per banner) -->
         <section class="hero-section">
           <div class="container">
-            <div class="hero-card">
-              <div class="hero-image-col">
-                <img
-                  src="./images/mukhola_combo_studio_1797848799982.jpg"
-                  alt="MU-KHOLA 60 Veg Capsules and Addict Beat Liquid Spray 50ml"
-                  class="hero-img"
-                />
+            <div
+              id="heroBannerSlider"
+              class="hero-banner-slider"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Product Offers"
+            >
+              <div id="heroBannerTrack" class="hero-banner-track">
+                <a href="#quickOrderForm" class="hero-banner-slide" aria-label="MU-KHOLA + Addict Beat Combo">
+                  <img
+                    src="./images/banner_combo_wide_1798006608149.jpg"
+                    alt="MU-KHOLA + Addict Beat कॉम्बो — 1 से 2 हफ़्तों में अच्छा सुधार, सीमित समय का डिस्काउंट ऑफर"
+                    class="hero-banner-img"
+                    referrerpolicy="no-referrer"
+                  />
+                </a>
+                <a href="#quickOrderForm" class="hero-banner-slide" aria-label="MU-KHOLA 60 Veg Capsules">
+                  <img
+                    src="./images/banner_mukhola_wide_1798006603592.jpg"
+                    alt="MU-KHOLA (60 वेज कैप्सूल) — 1 से 2 हफ़्तों में अच्छा सुधार, लिमिटेड टाइम डिस्काउंट ऑफर"
+                    class="hero-banner-img"
+                    referrerpolicy="no-referrer"
+                  />
+                </a>
+                <a href="#quickOrderForm" class="hero-banner-slide" aria-label="Addict Beat Liquid Spray 50ml">
+                  <img
+                    src="./images/banner_addict_beat_wide_1798006601744.jpg"
+                    alt="Addict Beat लिक्विड स्प्रे (50ml) — 1 से 2 हफ़्तों में बेहतर असर, सीमित समय का डिस्काउंट ऑफर"
+                    class="hero-banner-img"
+                    referrerpolicy="no-referrer"
+                  />
+                </a>
               </div>
-
-              <div class="hero-text-col">
-                <span class="hero-badge" id="heroBadge"></span>
-                <h1 class="hero-title" id="heroTitle"></h1>
-                <p class="hero-subtitle" id="heroSubtitle"></p>
-
-                <ul class="hero-points" id="heroPoints"></ul>
-
-                <div class="hero-cta-row">
-                  <a href="#order-section" class="btn-order-big" id="heroOrderBtn"></a>
-                  <a href="#reviews" class="btn-blue-big" id="heroReviewsBtn"></a>
-                </div>
+              <div id="heroBannerDots" class="hero-banner-dots" aria-label="Banner slides">
+                <button type="button" class="hero-banner-dot active" data-banner-idx="0" aria-label="Banner 1"></button>
+                <button type="button" class="hero-banner-dot" data-banner-idx="1" aria-label="Banner 2"></button>
+                <button type="button" class="hero-banner-dot" data-banner-idx="2" aria-label="Banner 3"></button>
               </div>
             </div>
           </div>
@@ -208,6 +225,17 @@
                     maxlength="15"
                     required
                   />
+                </div>
+                <div class="quick-form-field quick-form-field-address">
+                  <label for="orderUserAddress" id="quickFormAddressLabel"></label>
+                  <textarea
+                    id="orderUserAddress"
+                    name="userAddress"
+                    class="quick-form-input quick-form-textarea"
+                    rows="2"
+                    autocomplete="street-address"
+                    required
+                  ></textarea>
                 </div>
                 <div class="quick-form-field">
                   <label for="orderProductSelect" id="quickFormProductLabel"></label>

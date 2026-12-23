@@ -397,16 +397,17 @@ button {
 }
 
 /* ============================================================
-   Hero Section (No Duplicate Product Prices Here!)
+/* ============================================================
+   Hero Image-Only Auto-Scroll Banner Slider (5s per banner)
    ============================================================ */
 .hero-section {
-  padding: 16px 0 18px;
+  padding: 12px 0 14px;
   background-color: var(--white);
 }
 
-.hero-card {
-  display: grid;
-  grid-template-columns: 1fr;
+.hero-banner-slider {
+  position: relative;
+  width: 100%;
   border: 4px solid var(--blue);
   border-radius: var(--radius);
   overflow: hidden;
@@ -414,98 +415,54 @@ button {
   box-shadow: var(--shadow-card);
 }
 
-.hero-image-col {
-  background-color: var(--blue-soft);
-  border-bottom: 4px solid var(--blue);
+.hero-banner-track {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  min-width: 0;
-}
-
-.hero-img {
   width: 100%;
-  max-height: 360px;
-  object-fit: contain;
-  border-radius: 10px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.hero-text-col {
-  padding: 20px 16px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  min-width: 0;
+.hero-banner-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  display: block;
 }
 
-.hero-badge {
-  display: inline-block;
-  align-self: flex-start;
-  background-color: var(--red);
-  color: var(--white);
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.96rem;
-  font-weight: 800;
+.hero-banner-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
-.hero-title {
-  margin: 0;
-  font-size: 1.85rem;
-  font-weight: 800;
-  line-height: 1.25;
-  color: var(--blue-dark);
-}
-
-.hero-subtitle {
-  margin: 0;
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: var(--text-body);
-}
-
-.hero-points {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 9px;
-}
-
-.hero-points li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text-dark);
-  background-color: var(--green-soft);
-  border: 2px solid var(--green-border);
-  padding: 8px 12px;
-  border-radius: 8px;
-}
-
-.point-check {
+.hero-banner-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: var(--green);
-  color: var(--white);
-  font-size: 0.95rem;
-  font-weight: 900;
-  flex-shrink: 0;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.55);
 }
 
-.hero-cta-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
+.hero-banner-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-banner-dot.active {
+  background-color: var(--green);
+  border-color: #ffffff;
+  transform: scale(1.25);
 }
 
 /* ============================================================
@@ -792,6 +749,12 @@ button {
 
 .quick-form-select {
   cursor: pointer;
+}
+
+.quick-form-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.4;
 }
 
 .quick-form-error {
@@ -1739,33 +1702,21 @@ button {
     display: none !important;
   }
 
-  .hero-card {
-    grid-template-columns: 5fr 7fr;
+  .hero-banner-dots {
+    bottom: 14px;
+    gap: 10px;
+    padding: 6px 14px;
   }
 
-  .hero-image-col {
-    order: 2;
-    border-bottom: 0;
-    border-left: 4px solid var(--blue);
-    padding: 18px;
-  }
-
-  .hero-text-col {
-    order: 1;
-    padding: 28px 30px;
-  }
-
-  .hero-title {
-    font-size: 2.3rem;
-  }
-
-  .hero-img {
-    max-height: 410px;
+  .hero-banner-dot {
+    width: 12px;
+    height: 12px;
   }
 
   .quick-form-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
+    align-items: start;
   }
 
   .products-grid {

@@ -347,17 +347,21 @@
       quickFormNamePlaceholder: 'अपना पूरा नाम लिखें',
       quickFormPhoneLabel: 'मोबाइल नंबर *',
       quickFormPhonePlaceholder: '10 अंकों का मोबाइल नंबर लिखें',
+      quickFormAddressLabel: 'पूरा पता (Address) *',
+      quickFormAddressPlaceholder: 'मकान नंबर, गली/गांव, शहर, राज्य और पिन कोड लिखें',
       quickFormProductLabel: 'प्रोडक्ट चुनें *',
       quickFormProductPlaceholder: '-- प्रोडक्ट चुनें --',
       quickFormSubmitText: 'WhatsApp पर भेजें',
       quickFormErrName: 'कृपया अपना नाम लिखें।',
       quickFormErrPhone: 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।',
+      quickFormErrAddress: 'कृपया अपना पूरा पता और पिन कोड लिखें।',
       quickFormErrProduct: 'कृपया एक प्रोडक्ट चुनें।',
-      quickFormMsg: function (name, phone, productTitle) {
+      quickFormMsg: function (name, phone, address, productTitle) {
         return (
           'नमस्ते! मुझे यह प्रोडक्ट चाहिए:\n' +
           'नाम: ' + name + '\n' +
           'मोबाइल नंबर: ' + phone + '\n' +
+          'पता: ' + address + '\n' +
           'प्रोडक्ट: ' + productTitle
         );
       },
@@ -500,17 +504,21 @@
       quickFormNamePlaceholder: 'તમારું પૂરું નામ લખો',
       quickFormPhoneLabel: 'મોબાઇલ નંબર *',
       quickFormPhonePlaceholder: '10 અંકનો મોબાઇલ નંબર લખો',
+      quickFormAddressLabel: 'પૂરું સરનામું (Address) *',
+      quickFormAddressPlaceholder: 'ઘર નંબર, વિસ્તાર/ગામ, શહેર અને પિન કોડ લખો',
       quickFormProductLabel: 'પ્રોડક્ટ પસંદ કરો *',
       quickFormProductPlaceholder: '-- પ્રોડક્ટ પસંદ કરો --',
       quickFormSubmitText: 'WhatsApp પર મોકલો',
       quickFormErrName: 'કૃપા કરીને તમારું નામ લખો.',
       quickFormErrPhone: 'કૃપા કરીને સાચો 10 અંકનો મોબાઇલ નંબર લખો.',
+      quickFormErrAddress: 'કૃપા કરીને તમારું પૂરું સરનામું અને પિન કોડ લખો.',
       quickFormErrProduct: 'કૃપા કરીને એક પ્રોડક્ટ પસંદ કરો.',
-      quickFormMsg: function (name, phone, productTitle) {
+      quickFormMsg: function (name, phone, address, productTitle) {
         return (
           'નમસ્તે! મારે આ પ્રોડક્ટ જોઈએ છે:\n' +
           'નામ: ' + name + '\n' +
           'મોબાઇલ નંબર: ' + phone + '\n' +
+          'સરનામું: ' + address + '\n' +
           'પ્રોડક્ટ: ' + productTitle
         );
       },
@@ -653,17 +661,21 @@
       quickFormNamePlaceholder: 'Enter your full name',
       quickFormPhoneLabel: 'Phone Number *',
       quickFormPhonePlaceholder: 'Enter 10-digit mobile number',
+      quickFormAddressLabel: 'Full Address *',
+      quickFormAddressPlaceholder: 'House No., Street/Village, City, State & Pin Code',
       quickFormProductLabel: 'Select Product *',
       quickFormProductPlaceholder: '-- Select Product --',
       quickFormSubmitText: 'Send on WhatsApp',
       quickFormErrName: 'Please enter your name.',
       quickFormErrPhone: 'Please enter a valid 10-digit phone number.',
+      quickFormErrAddress: 'Please enter your full delivery address.',
       quickFormErrProduct: 'Please select a product.',
-      quickFormMsg: function (name, phone, productTitle) {
+      quickFormMsg: function (name, phone, address, productTitle) {
         return (
           'Hello! I would like to inquire/order this product:\n' +
           'Name: ' + name + '\n' +
           'Phone Number: ' + phone + '\n' +
+          'Address: ' + address + '\n' +
           'Product: ' + productTitle
         );
       },
@@ -835,6 +847,7 @@
     setText('quickFormTitle', c.quickFormTitle);
     setText('quickFormNameLabel', c.quickFormNameLabel);
     setText('quickFormPhoneLabel', c.quickFormPhoneLabel);
+    setText('quickFormAddressLabel', c.quickFormAddressLabel);
     setText('quickFormProductLabel', c.quickFormProductLabel);
     setText('quickFormSubmitText', c.quickFormSubmitText);
 
@@ -843,6 +856,9 @@
 
     var phoneInput = document.getElementById('orderUserPhone');
     if (phoneInput) phoneInput.placeholder = c.quickFormPhonePlaceholder;
+
+    var addrInput = document.getElementById('orderUserAddress');
+    if (addrInput) addrInput.placeholder = c.quickFormAddressPlaceholder;
 
     var select = document.getElementById('orderProductSelect');
     if (select) {
@@ -1254,25 +1270,7 @@
         '</a>';
     }
 
-    // Hero
-    setText('heroBadge', c.heroBadge);
-    setText('heroTitle', c.heroTitle);
-    setText('heroSubtitle', c.heroSubtitle);
-    setText('heroOrderBtn', c.orderNowBtn);
-    setText('heroReviewsBtn', c.watchReviewsBtn);
-
-    var heroPoints = document.getElementById('heroPoints');
-    if (heroPoints) {
-      heroPoints.innerHTML = c.heroPoints
-        .map(function (pt) {
-          return (
-            '<li><span class="point-check">&#10004;</span><span>' +
-            escapeHtml(pt) +
-            '</span></li>'
-          );
-        })
-        .join('');
-    }
+    // Hero section now uses image-only auto-scrolling banners (5s per slide)
 
     // Trust strip
     var trustGrid = document.getElementById('trustGrid');
@@ -1616,7 +1614,7 @@
         }
       };
 
-      ['orderUserName', 'orderUserPhone', 'orderProductSelect'].forEach(function (fieldId) {
+      ['orderUserName', 'orderUserPhone', 'orderUserAddress', 'orderProductSelect'].forEach(function (fieldId) {
         var el = document.getElementById(fieldId);
         if (el) {
           el.addEventListener('input', clearFormErr);
@@ -1629,6 +1627,7 @@
         var c = COPY[state.lang];
         var nameInput = document.getElementById('orderUserName');
         var phoneInput = document.getElementById('orderUserPhone');
+        var addressInput = document.getElementById('orderUserAddress');
         var productSelect = document.getElementById('orderProductSelect');
         var errEl = document.getElementById('quickFormError');
         var waAnchor = document.getElementById('quickFormWaLink');
@@ -1636,6 +1635,7 @@
         var nameVal = nameInput ? nameInput.value.trim() : '';
         var phoneRaw = phoneInput ? phoneInput.value.trim() : '';
         var phoneDigits = phoneRaw.replace(/\D/g, '');
+        var addressVal = addressInput ? addressInput.value.trim() : '';
         var productId = productSelect ? productSelect.value : '';
 
         var showErr = function (msg, focusEl) {
@@ -1654,6 +1654,10 @@
           showErr(c.quickFormErrPhone, phoneInput);
           return;
         }
+        if (addressVal.length < 5) {
+          showErr(c.quickFormErrAddress, addressInput);
+          return;
+        }
         var selectedProduct = null;
         for (var i = 0; i < c.products.length; i++) {
           if (c.products[i].id === productId) {
@@ -1668,7 +1672,7 @@
 
         clearFormErr();
         if (waAnchor) {
-          waAnchor.href = waUrl(c.quickFormMsg(nameVal, phoneRaw, selectedProduct.title));
+          waAnchor.href = waUrl(c.quickFormMsg(nameVal, phoneRaw, addressVal, selectedProduct.title));
           waAnchor.click();
         }
       });
@@ -1735,9 +1739,98 @@
     window.setInterval(tick, 1000);
   }
 
+  function startHeroBannerSlider() {
+    var slider = document.getElementById('heroBannerSlider');
+    var track = document.getElementById('heroBannerTrack');
+    var dotsWrap = document.getElementById('heroBannerDots');
+    if (!slider || !track) return;
+
+    var slides = track.querySelectorAll('.hero-banner-slide');
+    var total = slides.length;
+    if (total <= 1) return;
+
+    var current = 0;
+    var timerId = null;
+    var touchStartX = null;
+
+    function goTo(idx) {
+      current = ((idx % total) + total) % total;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      if (dotsWrap) {
+        var dots = dotsWrap.querySelectorAll('.hero-banner-dot');
+        for (var i = 0; i < dots.length; i++) {
+          if (i === current) dots[i].classList.add('active');
+          else dots[i].classList.remove('active');
+        }
+      }
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerId = window.setInterval(function () {
+        if (!isAnyModalOpen()) {
+          goTo(current + 1);
+        }
+      }, 5000);
+    }
+
+    if (dotsWrap) {
+      dotsWrap.addEventListener('click', function (e) {
+        var dot = e.target.closest('[data-banner-idx]');
+        if (!dot) return;
+        e.preventDefault();
+        var nextIdx = parseInt(dot.getAttribute('data-banner-idx'), 10);
+        if (!isNaN(nextIdx)) {
+          goTo(nextIdx);
+          startTimer();
+        }
+      });
+    }
+
+    slider.addEventListener('mouseenter', stopTimer);
+    slider.addEventListener('mouseleave', startTimer);
+
+    slider.addEventListener(
+      'touchstart',
+      function (e) {
+        stopTimer();
+        if (e.touches && e.touches.length) {
+          touchStartX = e.touches[0].clientX;
+        }
+      },
+      { passive: true }
+    );
+
+    slider.addEventListener(
+      'touchend',
+      function (e) {
+        if (touchStartX !== null && e.changedTouches && e.changedTouches.length) {
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            goTo(dx < 0 ? current + 1 : current - 1);
+          }
+        }
+        touchStartX = null;
+        startTimer();
+      },
+      { passive: true }
+    );
+
+    goTo(0);
+    startTimer();
+  }
+
   initIcons();
   wireStaticControls();
   renderAll();
+  startHeroBannerSlider();
   startOfferTimer();
   startPhotoAutoScroll();
   startProductAutoScroll();
