@@ -70,5 +70,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Sunshine Ayurveda static server running on http://localhost:${PORT}`);
+  console.log(`Static server running on http://localhost:${PORT}`);
 });

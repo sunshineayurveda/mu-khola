@@ -3,19 +3,345 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>सनशाइन आयुर्वेद क्लिनिक | Sunshine Ayurveda Clinic</title>
-    <meta name="description" content="Sunshine Ayurveda Clinic, Sarthana Jakatnaka, Surat — Healthy Family, Happy Family. Plant Based MU-KHOLA (60 Veg Capsules) & Addict Beat Liquid Spray (50ml)." />
-    <meta property="og:title" content="Sunshine Ayurveda Clinic — Healthy Family - Happy Family" />
-    <meta property="og:description" content="Sunshine Ayurveda Clinic, Sarthana Jakatnaka, Surat. Explore Plant Based MU-KHOLA (60 Veg Capsules) & Addict Beat Liquid Spray (50ml)." />
+    <title>MU-KHOLA & Addict Beat | 100% Herbal</title>
+    <meta
+      name="description"
+      content="Plant Based MU-KHOLA (60 Veg Capsules) & Addict Beat Liquid Spray (50ml). Advance Pay Discount & Cash on Delivery available across India."
+    />
+    <meta
+      property="og:title"
+      content="MU-KHOLA & Addict Beat — 100% Herbal"
+    />
+    <meta
+      property="og:description"
+      content="MU-KHOLA (60 Veg Capsules) & Addict Beat Liquid Spray (50ml). Advance Pay Discount & Cash on Delivery available across India."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&family=Noto+Sans+Gujarati:wght@600;700;800&family=Roboto:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="top" class="page-wrapper">
+      <!-- Top Red Alert / Offer Bar -->
+      <div class="top-offer-bar" id="topOfferBar"></div>
+
+      <!-- Sticky Blue Header -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand-link" aria-label="Home">
+            <span class="brand-name" id="headerBrandName">MU-KHOLA &amp; Addict Beat</span>
+          </a>
+
+          <nav class="header-nav" aria-label="Main Menu" id="headerNav"></nav>
+
+          <div class="header-actions">
+            <a
+              href="#quickOrderForm"
+              id="headerOrderBtn"
+              class="btn-whatsapp-sm"
+            >
+              <span id="headerOrderText">अभी ऑर्डर करें</span>
+            </a>
+            <button
+              type="button"
+              id="menuToggleBtn"
+              class="menu-toggle-btn"
+              aria-label="Open menu"
+              aria-expanded="false"
+            >
+              &#9776;
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Slide Menu -->
+        <div id="mobileMenu" class="mobile-menu" hidden></div>
+      </header>
+
+      <main class="main-content">
+        <!-- Language Switcher Strip (Big Easy Buttons) -->
+        <section class="lang-strip">
+          <div class="container lang-strip-inner">
+            <span class="lang-strip-label" id="langLabel">भाषा चुनें:</span>
+            <div class="lang-buttons" role="group" aria-label="Language switcher" id="topLangSwitcher"></div>
+          </div>
+        </section>
+
+        <!-- Simple Direct Hero Banner (NO duplicate product prices/cards here — ONLY Order Now button) -->
+        <section class="hero-section">
+          <div class="container">
+            <div class="hero-card">
+              <div class="hero-image-col">
+                <img
+                  src="./images/mukhola_combo_studio_1797848799982.jpg"
+                  alt="MU-KHOLA 60 Veg Capsules and Addict Beat Liquid Spray 50ml"
+                  class="hero-img"
+                />
+              </div>
+
+              <div class="hero-text-col">
+                <span class="hero-badge" id="heroBadge"></span>
+                <h1 class="hero-title" id="heroTitle"></h1>
+                <p class="hero-subtitle" id="heroSubtitle"></p>
+
+                <ul class="hero-points" id="heroPoints"></ul>
+
+                <div class="hero-cta-row">
+                  <a href="#order-section" class="btn-order-big" id="heroOrderBtn"></a>
+                  <a href="#reviews" class="btn-blue-big" id="heroReviewsBtn"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Trust Strip (Red, Green, Blue Blocks) -->
+        <section class="trust-strip">
+          <div class="container">
+            <div class="trust-grid" id="trustGrid"></div>
+          </div>
+        </section>
+
+        <!-- MAIN HIGHLIGHT: Customer Video Reviews (Strictly Video/Thumb + Review + User Name) -->
+        <section id="reviews" class="reviews-section reviews-highlight scroll-anchor">
+          <div class="container">
+            <div class="reviews-spotlight-tag" id="reviewsSpotlightTag"></div>
+            <div class="section-heading-box heading-red heading-highlight">
+              <h2 id="videoReviewsHeading"></h2>
+            </div>
+
+            <div class="carousel-controls-row">
+              <span class="carousel-hint" id="videoCarouselHint"></span>
+              <div class="carousel-arrows">
+                <button type="button" id="videoPrevBtn" class="arrow-btn" aria-label="Previous video">
+                  &#10094;
+                </button>
+                <button type="button" id="videoNextBtn" class="arrow-btn" aria-label="Next video">
+                  &#10095;
+                </button>
+              </div>
+            </div>
+
+            <div class="video-track" id="videoTrack"></div>
+          </div>
+        </section>
+
+        <!-- MAIN HIGHLIGHT: Customer Photo Reviews (Continuous Slow Auto-Scroll — Strictly Photo + Review + User Name) -->
+        <section id="photo-reviews" class="photo-reviews-section">
+          <div class="container">
+            <div class="section-heading-box heading-green heading-highlight">
+              <h2 id="photoReviewsHeading"></h2>
+            </div>
+
+            <div class="carousel-controls-row">
+              <span class="carousel-hint" id="photoCarouselHint"></span>
+              <div class="carousel-arrows">
+                <button type="button" id="photoPrevBtn" class="arrow-btn" aria-label="Previous photo review">
+                  &#10094;
+                </button>
+                <button type="button" id="photoNextBtn" class="arrow-btn" aria-label="Next photo review">
+                  &#10095;
+                </button>
+              </div>
+            </div>
+
+            <div class="photo-track" id="photoTrack"></div>
+
+            <div class="section-order-cta">
+              <a href="#order-section" class="btn-order-big" id="reviewsOrderBtn"></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SINGLE PRODUCTS & ORDER SECTION (Products shown ONLY ONCE on the entire page!) -->
+        <section id="order-section" class="order-section scroll-anchor">
+          <div class="container">
+            <div class="section-heading-box heading-blue">
+              <h2 id="orderHeading"></h2>
+              <p id="orderSubheading"></p>
+            </div>
+
+            <!-- Limited Time Offer 1-Hour Auto-Resetting Timer -->
+            <div id="offerTimerBox" class="offer-timer-box" role="timer" aria-live="off">
+              <div class="offer-timer-title" id="offerTimerTitle"></div>
+              <div class="offer-timer-clock">
+                <div class="timer-unit">
+                  <span class="timer-digits" id="offerTimerHours">01</span>
+                  <span class="timer-label" id="offerTimerHoursLabel"></span>
+                </div>
+                <span class="timer-sep" aria-hidden="true">:</span>
+                <div class="timer-unit">
+                  <span class="timer-digits" id="offerTimerMinutes">00</span>
+                  <span class="timer-label" id="offerTimerMinutesLabel"></span>
+                </div>
+                <span class="timer-sep" aria-hidden="true">:</span>
+                <div class="timer-unit">
+                  <span class="timer-digits" id="offerTimerSeconds">00</span>
+                  <span class="timer-label" id="offerTimerSecondsLabel"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Order Form (Name, Phone Number, Product Dropdown Only -> WhatsApp) -->
+            <form id="quickOrderForm" class="quick-order-form scroll-anchor" novalidate>
+              <h3 class="quick-form-title" id="quickFormTitle"></h3>
+              <div class="quick-form-grid">
+                <div class="quick-form-field">
+                  <label for="orderUserName" id="quickFormNameLabel"></label>
+                  <input
+                    type="text"
+                    id="orderUserName"
+                    name="userName"
+                    class="quick-form-input"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="quick-form-field">
+                  <label for="orderUserPhone" id="quickFormPhoneLabel"></label>
+                  <input
+                    type="tel"
+                    id="orderUserPhone"
+                    name="userPhone"
+                    class="quick-form-input"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    maxlength="15"
+                    required
+                  />
+                </div>
+                <div class="quick-form-field">
+                  <label for="orderProductSelect" id="quickFormProductLabel"></label>
+                  <select
+                    id="orderProductSelect"
+                    name="product"
+                    class="quick-form-input quick-form-select"
+                    required
+                  ></select>
+                </div>
+              </div>
+              <p id="quickFormError" class="quick-form-error" hidden role="alert"></p>
+              <div class="quick-form-actions">
+                <button type="submit" id="quickFormSubmitBtn" class="btn-order-big quick-form-submit">
+                  <span class="wa-icon" aria-hidden="true"></span>
+                  <span id="quickFormSubmitText"></span>
+                </button>
+              </div>
+              <a
+                href="#"
+                id="quickFormWaLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sr-only-link"
+                tabindex="-1"
+                aria-hidden="true"
+              ></a>
+            </form>
+
+            <!-- 3 Product Cards (Shown ONLY ONCE) -->
+            <div class="products-grid" id="productsGrid"></div>
+          </div>
+        </section>
+
+        <!-- Simple Benefits Section -->
+        <section id="benefits" class="info-section scroll-anchor">
+          <div class="container">
+            <div class="section-heading-box heading-blue">
+              <h2 id="benefitsHeading"></h2>
+            </div>
+            <div class="benefits-grid" id="benefitsGrid"></div>
+            <div class="section-order-cta">
+              <a href="#order-section" class="btn-order-big" id="benefitsOrderBtn"></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Simple How To Use Section -->
+        <section id="how-to-use" class="info-section info-alt scroll-anchor">
+          <div class="container">
+            <div class="section-heading-box heading-red">
+              <h2 id="howToHeading"></h2>
+            </div>
+            <div class="steps-grid" id="stepsGrid"></div>
+            <div class="section-order-cta">
+              <a href="#order-section" class="btn-order-big" id="howToOrderBtn"></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Simple FAQ Accordion -->
+        <section id="faq" class="info-section scroll-anchor">
+          <div class="container">
+            <div class="section-heading-box heading-blue">
+              <h2 id="faqHeading"></h2>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+            <div class="section-order-cta faq-cta-row">
+              <a href="#quickOrderForm" class="btn-order-big" id="faqOrderBtn"></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Simple Colored End Strip (shows clearly where the website ends) -->
+      <div class="end-color-bar" role="presentation" aria-hidden="true">
+        <span class="end-band end-band-blue"></span>
+        <span class="end-band end-band-green"></span>
+        <span class="end-band end-band-red"></span>
+      </div>
+
+      <!-- Fixed Bottom-Right Order Now Button -->
+      <a
+        href="#quickOrderForm"
+        id="floatingOrderBtn"
+        class="floating-wa-btn"
+      >
+        <span id="floatingOrderText">अभी ऑर्डर करें</span>
+      </a>
+
+      <!-- Video Review Popup Modal (Strictly Video + Review + User Name) -->
+      <div id="videoModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="videoModalName">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 id="videoModalName" class="modal-title"></h3>
+            <button type="button" id="videoModalClose" class="modal-close-btn" aria-label="Close">
+              &#10005;
+            </button>
+          </div>
+          <div class="modal-video-wrap">
+            <video id="modalVideoPlayer" controls playsinline preload="metadata"></video>
+          </div>
+          <p id="videoModalQuote" class="modal-quote"></p>
+          <div class="modal-footer-nav">
+            <button type="button" id="videoModalPrev" class="modal-nav-btn"></button>
+            <button type="button" id="videoModalNext" class="modal-nav-btn"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Review Lightbox Modal (Strictly Photo + Review + User Name) -->
+      <div id="photoModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="photoModalName">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 id="photoModalName" class="modal-title"></h3>
+            <button type="button" id="photoModalClose" class="modal-close-btn" aria-label="Close">
+              &#10005;
+            </button>
+          </div>
+          <div class="modal-photo-wrap">
+            <img id="modalPhotoImg" src="" alt="" />
+          </div>
+          <p id="photoModalQuote" class="modal-quote"></p>
+        </div>
+      </div>
+    </div>
+
     <script src="./script.js" defer></script>
   </body>
 </html>
