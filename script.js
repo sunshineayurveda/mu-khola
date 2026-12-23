@@ -10,21 +10,19 @@
     hi: [
       {
         id: 'v1',
-        name: 'विकास तिवारी',
-        videoUrl:
-          'https://hubkirti.com/cdn/shop/videos/c/vp/190fd9fc6fa84ab3a2422779678a55b5/190fd9fc6fa84ab3a2422779678a55b5.HD-1080p-7.2Mbps-47329114.mp4?v=0',
-        thumbnail: './assets/reviews/vid-1-thumb.jpg',
+        name: 'जयंतीभाई पटेल',
+        videoUrl: './assets/aistudio/WhatsApp_Video_2026-12-23_at_5.14.54_PM_5c48da74.mp4',
+        thumbnail: './assets/reviews/vid-1-new-thumb.jpg',
         quote:
-          'काफी समय से मुँह खोलने में खिंचाव और परेशानी महसूस हो रही थी। MU-KHOLA ट्राई किया और मेरा अनुभव अच्छा रहा।',
+          'पहले मेरा मुँह बिल्कुल नहीं खुलता था, मुश्किल से एक-दो उँगली ही जाती थी। MU-KHOLA लेने के बाद अब तीन उँगलियाँ आराम से जाती हैं और मुँह खोलने में काफी सुधार हुआ है।',
       },
       {
         id: 'v2',
-        name: 'रोहित शर्मा',
-        videoUrl:
-          'https://hubkirti.com/cdn/shop/videos/c/vp/1915ad805d744ff2a73831b5b72de29b/1915ad805d744ff2a73831b5b72de29b.HD-1080p-7.2Mbps-47329113.mp4?v=0',
-        thumbnail: './assets/reviews/vid-2-thumb.jpg',
+        name: 'रमेशभाई परमार',
+        videoUrl: './assets/aistudio/WhatsApp_Video_2026-12-22_at_12.01.18_PM_db51b9f9.mp4',
+        thumbnail: './assets/reviews/vid-2-new-thumb.jpg',
         quote:
-          'मुँह खोलने में परेशानी होने के कारण कई चीज़ें टालनी पड़ती थीं। MU-KHOLA के बारे में जानने के बाद इसका उपयोग किया। कुल मिलाकर अनुभव अच्छा रहा।',
+          'मैंने MU-KHOLA और Addict Beat दोनों प्रोडक्ट का उपयोग किया है। इससे मेरी व्यसन की आदत बंद हो गई और मुँह भी आसानी से खुलने लगा है। यह बहुत फायदेमंद प्रोडक्ट है।',
       },
       {
         id: 'v3',
