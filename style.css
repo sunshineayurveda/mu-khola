@@ -89,7 +89,7 @@ button {
 }
 
 .scroll-anchor {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 122px;
 }
 
 /* ============================================================
@@ -398,10 +398,48 @@ button {
 
 /* ============================================================
 /* ============================================================
+   Sticky Single-Line Discount Sticker above Slider Banner
+   ============================================================ */
+.sticky-discount-bar {
+  position: sticky;
+  top: 70px;
+  z-index: 44;
+  padding: 8px 0 4px;
+  pointer-events: none;
+}
+
+.sticky-discount-inner {
+  display: flex;
+  justify-content: center;
+}
+
+.fixed-discount-sticker {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  background-color: var(--red);
+  color: var(--white);
+  border: 3px solid var(--white);
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgba(220, 38, 38, 0.35), 0 0 0 3px var(--blue);
+  white-space: nowrap;
+}
+
+.fixed-discount-sticker .sticker-line {
+  font-size: 1.02rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ============================================================
    Hero Image-Only Auto-Scroll Banner Slider (5s per banner)
    ============================================================ */
 .hero-section {
-  padding: 12px 0 14px;
+  padding: 6px 0 14px;
   background-color: var(--white);
 }
 
@@ -1504,7 +1542,7 @@ button {
 }
 
 /* ============================================================
-   Fixed Bottom-Right WhatsApp Inquiry Button
+   Fixed Bottom-Right Order Now Button
    ============================================================ */
 .floating-wa-btn {
   position: fixed;
@@ -1639,6 +1677,14 @@ button {
 
   .brand-name {
     font-size: 1.35rem;
+  }
+
+  .fixed-discount-sticker {
+    padding: 8px 24px;
+  }
+
+  .fixed-discount-sticker .sticker-line {
+    font-size: 1.14rem;
   }
 
   .btn-whatsapp-sm {
