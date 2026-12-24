@@ -1697,6 +1697,24 @@ button {
     align-items: start;
   }
 
+  .video-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    overflow-x: visible;
+    padding-bottom: 0;
+    align-items: stretch;
+  }
+
+  .video-card {
+    flex: initial;
+    max-width: none;
+  }
+
+  #reviews .carousel-arrows {
+    display: none;
+  }
+
   .products-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
