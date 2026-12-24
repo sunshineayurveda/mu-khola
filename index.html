@@ -24,19 +24,32 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&family=Roboto:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="./assets/aistudio/file_00000000fe688210adb50c849a41d0f3_7492b3d0.png" fetchpriority="high" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <div id="top" class="page-wrapper">
-      <!-- Top Fixed Full-Width Discount & All-India Delivery Bar -->
+      <!-- Top Fixed Full-Width News-Ticker Discount & All-India Delivery Bar -->
       <a
         href="#quickOrderForm"
         id="fixedDiscountSticker"
         class="top-offer-bar"
         aria-label="Up to 50% Discount Offer - पूरे भारत में कैश ऑन डिलीवरी उपलब्ध"
       >
-        <span class="top-offer-highlight">Up to 50% Discount Offer</span>
-        <span class="top-offer-delivery">पूरे भारत में कैश ऑन डिलीवरी उपलब्ध</span>
+        <div class="offer-marquee-track">
+          <div class="offer-marquee-group">
+            <span class="top-offer-highlight">Up to 50% Discount Offer</span>
+            <span class="top-offer-delivery">पूरे भारत में कैश ऑन डिलीवरी उपलब्ध</span>
+            <span class="top-offer-highlight">Up to 50% Discount Offer</span>
+            <span class="top-offer-delivery">पूरे भारत में कैश ऑन डिलीवरी उपलब्ध</span>
+          </div>
+          <div class="offer-marquee-group" aria-hidden="true">
+            <span class="top-offer-highlight">Up to 50% Discount Offer</span>
+            <span class="top-offer-delivery">पूरे भारत में कैश ऑन डिलीवरी उपलब्ध</span>
+            <span class="top-offer-highlight">Up to 50% Discount Offer</span>
+            <span class="top-offer-delivery">पूरे भारत में कैश ऑन डिलीवरी उपलब्ध</span>
+          </div>
+        </div>
       </a>
 
       <!-- Sticky Blue Header -->
@@ -90,6 +103,8 @@
                     src="./assets/aistudio/file_00000000fe688210adb50c849a41d0f3_7492b3d0.png"
                     alt="मुँह नहीं खुल रहा? तो चिंता छोड़िए! प्रोडक्ट की जानकारी लें — बेस्ट ऑफर के लिए क्लिक करें"
                     class="hero-banner-img"
+                    fetchpriority="high"
+                    decoding="async"
                   />
                 </a>
                 <a href="#quickOrderForm" class="hero-banner-slide" aria-label="पान मसाला और गुटखा छोड़ना चाहते हैं? MU-KHOLA + ADDICT BEAT">
@@ -97,6 +112,9 @@
                     src="./assets/aistudio/file_00000000a3948208b096449f0680ed39_ae54d29d.png"
                     alt="पान मसाला और गुटखा छोड़ना चाहते हैं? MU-KHOLA कैप्सूल + ADDICT BEAT स्प्रे — ऑफर जानने के लिए क्लिक करें"
                     class="hero-banner-img"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
                   />
                 </a>
               </div>
@@ -322,7 +340,7 @@
             </button>
           </div>
           <div class="modal-video-wrap">
-            <video id="modalVideoPlayer" controls playsinline preload="metadata"></video>
+            <video id="modalVideoPlayer" controls playsinline preload="none"></video>
           </div>
           <p id="videoModalQuote" class="modal-quote"></p>
           <div class="modal-footer-nav">

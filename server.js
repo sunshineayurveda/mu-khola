@@ -69,6 +69,19 @@ const server = http.createServer((req, res) => {
   const total = stat.size;
   const range = req.headers.range;
 
+  const isMedia =
+    ext === '.jpg' ||
+    ext === '.jpeg' ||
+    ext === '.png' ||
+    ext === '.webp' ||
+    ext === '.svg' ||
+    ext === '.mp4' ||
+    ext === '.woff2' ||
+    ext === '.ico';
+  const cacheControl = isMedia
+    ? 'public, max-age=86400'
+    : 'no-cache, must-revalidate';
+
   if (range) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(range);
     if (!match) {
@@ -88,6 +101,7 @@ const server = http.createServer((req, res) => {
       'Accept-Ranges': 'bytes',
       'Content-Length': end - start + 1,
       'Content-Type': contentType,
+      'Cache-Control': cacheControl,
     });
     fs.createReadStream(filePath, { start, end }).pipe(res);
     return;
@@ -97,6 +111,7 @@ const server = http.createServer((req, res) => {
     'Content-Type': contentType,
     'Content-Length': total,
     'Accept-Ranges': 'bytes',
+    'Cache-Control': cacheControl,
   });
   fs.createReadStream(filePath).pipe(res);
 });

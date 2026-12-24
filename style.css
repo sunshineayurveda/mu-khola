@@ -101,15 +101,11 @@ button {
   z-index: 60;
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: clamp(6px, 1.8vw, 14px);
   width: 100%;
-  height: 44px;
-  padding: 0 8px;
+  height: 46px;
+  padding: 0;
   background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #b91c1c 100%);
   color: var(--white);
-  text-align: center;
   border-bottom: 3px solid var(--red-dark);
   box-shadow: 0 3px 10px rgba(185, 28, 28, 0.28);
   overflow: hidden;
@@ -125,27 +121,49 @@ button {
   background: linear-gradient(
     110deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.22) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   transform: skewX(-20deg);
-  animation: offerBarSweep 3.2s ease-in-out infinite;
+  animation: offerBarSweep 3.8s ease-in-out infinite;
   pointer-events: none;
+  z-index: 2;
+}
+
+.offer-marquee-track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: offerNewsScroll 24s linear infinite;
+}
+
+.top-offer-bar:hover .offer-marquee-track,
+.top-offer-bar:active .offer-marquee-track {
+  animation-play-state: paused;
+}
+
+.offer-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 52px;
+  padding-right: 52px;
 }
 
 .top-offer-highlight {
-  position: relative;
-  z-index: 1;
   display: inline-block;
   flex-shrink: 0;
-  padding: 3px clamp(7px, 1.8vw, 16px);
+  padding: 4px 16px;
   background: linear-gradient(90deg, #facc15 0%, #fde047 50%, #facc15 100%);
   color: #7f1d1d;
   border: 2px solid #ffffff;
   border-radius: 6px;
-  font-size: clamp(0.68rem, 2.5vw, 1.02rem);
+  font-size: 0.94rem;
   font-weight: 900;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   line-height: 1.15;
   white-space: nowrap;
   box-shadow: 0 0 12px rgba(253, 224, 71, 0.72), 0 2px 6px rgba(0, 0, 0, 0.22);
@@ -153,15 +171,21 @@ button {
 }
 
 .top-offer-delivery {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(0.64rem, 2.4vw, 0.98rem);
+  flex-shrink: 0;
+  font-size: 0.96rem;
   font-weight: 800;
   color: var(--white);
   line-height: 1.15;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+@keyframes offerNewsScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes offerBarSweep {
@@ -182,7 +206,7 @@ button {
   }
   50% {
     transform: scale(1.045);
-    box-shadow: 0 0 20px rgba(254, 240, 138, 0.95), 0 3px 10px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 0 18px rgba(254, 240, 138, 0.95), 0 3px 9px rgba(0, 0, 0, 0.26);
   }
 }
 
@@ -191,7 +215,7 @@ button {
    ============================================================ */
 .site-header {
   position: sticky;
-  top: 44px;
+  top: 46px;
   z-index: 50;
   background-color: var(--blue);
   color: var(--white);
@@ -1626,13 +1650,18 @@ button {
     font-size: 1.35rem;
   }
 
+  .offer-marquee-group {
+    gap: 68px;
+    padding-right: 68px;
+  }
+
   .top-offer-highlight {
-    font-size: 1.02rem;
+    font-size: 1rem;
     padding: 4px 18px;
   }
 
   .top-offer-delivery {
-    font-size: 0.98rem;
+    font-size: 1.02rem;
   }
 
   .btn-whatsapp-sm {
@@ -1699,8 +1728,8 @@ button {
 
   .video-track {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     overflow-x: visible;
     padding-bottom: 0;
     align-items: stretch;

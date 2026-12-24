@@ -32,6 +32,14 @@
         quote:
           'पहले मैं गुटखा बहुत खाता था और मेरा मुँह नहीं खुलता था। MU-KHOLA और Addict Beat लेने से अब मुँह पहले से ज़्यादा खुलने लगा है और खाने-पीने में भी काफी आराम है।',
       },
+      {
+        id: 'v4',
+        name: 'सतपाल सिंह',
+        videoUrl: './assets/aistudio/Untitled_design_a6a8826c.mp4',
+        thumbnail: './assets/reviews/vid-4-new-thumb.jpg',
+        quote:
+          'पहले पान मसाला और गुटखा खाने से मेरा पूरा मुँह नहीं खुलता था। पिछले दो-तीन महीने से MU-KHOLA और Addict Beat लेने से अब पूरा मुँह खुल रहा है, काफी आराम है और गुटखे की आदत भी धीरे-धीरे छूट रही है।',
+      },
     ],
   };
 
@@ -377,7 +385,7 @@
         p.image +
         '" alt="' +
         escapeHtml(p.title) +
-        '" class="product-photo" loading="lazy" />' +
+        '" class="product-photo" loading="lazy" decoding="async" />' +
         '</div>' +
         '<div class="product-body">' +
         '<h3 class="product-title">' +
@@ -512,7 +520,7 @@
           v.thumbnail +
           '" alt="' +
           escapeHtml(v.name) +
-          '" class="video-thumb" loading="lazy" />' +
+          '" class="video-thumb" loading="lazy" decoding="async" />' +
           '</div>' +
           '<div class="video-card-body">' +
           '<p class="review-quote">' +
@@ -625,7 +633,7 @@
             r.image +
             '" alt="' +
             escapeHtml(r.author) +
-            '" class="photo-card-img" loading="lazy" />' +
+            '" class="photo-card-img" loading="lazy" decoding="async" />' +
             '</button>' +
             '<div class="photo-card-body">' +
             '<blockquote class="review-quote">' +
@@ -1307,6 +1315,101 @@
     startTimer();
   }
 
+  function initMediaPreloader() {
+    var conn =
+      navigator.connection ||
+      navigator.mozConnection ||
+      navigator.webkitConnection;
+    var saveData = Boolean(
+      conn &&
+        (conn.saveData ||
+          conn.effectiveType === '2g' ||
+          conn.effectiveType === 'slow-2g')
+    );
+
+    var prefetchedVideos = {};
+
+    function prefetchVideo(url) {
+      if (!url || saveData || prefetchedVideos[url]) return;
+      prefetchedVideos[url] = true;
+      var link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'video';
+      link.href = url;
+      document.head.appendChild(link);
+    }
+
+    var vTrack = document.getElementById('videoTrack');
+    if (vTrack) {
+      var onVideoIntent = function (e) {
+        var card = e.target.closest('[data-video-idx]');
+        if (!card) return;
+        var idx = parseInt(card.getAttribute('data-video-idx'), 10);
+        var item = VIDEO_ITEMS[state.lang][idx];
+        if (item) prefetchVideo(item.videoUrl);
+      };
+      vTrack.addEventListener('pointerenter', onVideoIntent, true);
+      vTrack.addEventListener('touchstart', onVideoIntent, {
+        passive: true,
+        capture: true,
+      });
+    }
+
+    if (saveData) return;
+
+    function runIdle(fn) {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(fn, { timeout: 2500 });
+      } else {
+        window.setTimeout(fn, 600);
+      }
+    }
+
+    function queueImages() {
+      var c = COPY[state.lang];
+      var urls = [
+        './assets/aistudio/file_00000000a3948208b096449f0680ed39_ae54d29d.png',
+      ];
+      VIDEO_ITEMS[state.lang].forEach(function (v) {
+        urls.push(v.thumbnail);
+      });
+      c.products.forEach(function (p) {
+        urls.push(p.image);
+      });
+      PHOTO_REVIEWS[state.lang].forEach(function (r) {
+        urls.push(r.image);
+      });
+
+      var seen = {};
+      var queue = urls.filter(function (u) {
+        if (!u || seen[u]) return false;
+        seen[u] = true;
+        return true;
+      });
+
+      var idx = 0;
+      function loadNext() {
+        if (idx >= queue.length) return;
+        var img = new Image();
+        img.decoding = 'async';
+        var done = function () {
+          window.setTimeout(loadNext, 140);
+        };
+        img.onload = done;
+        img.onerror = done;
+        img.src = queue[idx++];
+      }
+
+      runIdle(loadNext);
+    }
+
+    if (document.readyState === 'complete') {
+      queueImages();
+    } else {
+      window.addEventListener('load', queueImages, { once: true });
+    }
+  }
+
   initIcons();
   wireStaticControls();
   renderAll();
@@ -1314,4 +1417,5 @@
   startOfferTimer();
   startPhotoAutoScroll();
   startProductAutoScroll();
+  initMediaPreloader();
 })();
