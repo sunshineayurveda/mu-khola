@@ -28,8 +28,16 @@
   </head>
   <body>
     <div id="top" class="page-wrapper">
-      <!-- Top Red Alert / Offer Bar -->
-      <div class="top-offer-bar" id="topOfferBar"></div>
+      <!-- Top Fixed Full-Width Discount & All-India Delivery Bar -->
+      <a
+        href="#quickOrderForm"
+        id="fixedDiscountSticker"
+        class="top-offer-bar"
+        aria-label="Up to 50% Discount Offer - पूरे भारत में कैश ऑन डिलीवरी उपलब्ध"
+      >
+        <span class="top-offer-highlight">Up to 50% Discount Offer</span>
+        <span class="top-offer-delivery">पूरे भारत में कैश ऑन डिलीवरी उपलब्ध</span>
+      </a>
 
       <!-- Sticky Blue Header -->
       <header class="site-header">
@@ -65,19 +73,6 @@
       </header>
 
       <main class="main-content">
-        <!-- Sticky Single-Line Discount Sticker directly above the slider banner (stays fixed on scroll) -->
-        <div class="sticky-discount-bar">
-          <div class="container sticky-discount-inner">
-            <a
-              href="#quickOrderForm"
-              id="fixedDiscountSticker"
-              class="fixed-discount-sticker"
-              aria-label="Discount Up to 50%"
-            >
-              <span class="sticker-line">Discount Up to 50%</span>
-            </a>
-          </div>
-        </div>
 
         <!-- Image-Only Auto-Scrolling Banner Slider (5 seconds per banner) -->
         <section class="hero-section">
@@ -116,7 +111,6 @@
         <!-- MAIN HIGHLIGHT: Customer Video Reviews (Strictly Video/Thumb + Review + User Name) -->
         <section id="reviews" class="reviews-section reviews-highlight scroll-anchor">
           <div class="container">
-            <div class="reviews-spotlight-tag" id="reviewsSpotlightTag"></div>
             <div class="section-heading-box heading-red heading-highlight">
               <h2 id="videoReviewsHeading"></h2>
             </div>
@@ -298,9 +292,6 @@
               <h2 id="faqHeading"></h2>
             </div>
             <div class="faq-list" id="faqList"></div>
-            <div class="section-order-cta faq-cta-row">
-              <a href="#quickOrderForm" class="btn-order-big" id="faqOrderBtn"></a>
-            </div>
           </div>
         </section>
       </main>

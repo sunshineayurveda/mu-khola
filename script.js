@@ -61,49 +61,49 @@
         author: 'अरविंद कुमार',
         image: './assets/aistudio/WhatsApp_kImage_2026-12-22_at_11.55.34_AM_1b4ca81c.jpeg',
         quote:
-          'काफी समय से मुँह खोलने में परेशानी हो रही थी। खाना खाते समय भी बहुत दिक्कत होती थी। इस समस्या से परेशान हो गया था। फिर MU-KHOLA के बारे में जानकारी मिली। प्रोडक्ट के बारे में जानकारी ली और इसका उपयोग शुरू किया। कैप्सूल लेना आसान है और पैकेजिंग भी अच्छी है। अपने अनुभव में आए बदलावों से मैं संतुष्ट हूँ।',
+          'पहले मेरा मुँह बहुत कम खुलता था और रोटी चबाने में भी दर्द होता था। MU-KHOLA लेने के बाद अब मुँह आसानी से खुलता है और खाने में कोई दिक्कत नहीं होती।',
       },
       {
         id: 'r2',
-        author: 'दीपक चौहान',
+        author: 'Jayantibhai patel',
         image: './assets/aistudio/WhatsAjpp_Image_2026-12-22_at_11.55.33_AM_e260128d.jpeg',
         quote:
-          'मुँह ठीक से न खुलने की दिक्कत के कारण लोगों से बात करते समय भी मुझे असहज महसूस होता था। इस समस्या को लेकर लगातार चिंता बनी रहती थी। MU-KHOLA के बारे में जानने के बाद इसकी पूरी जानकारी ली। प्रोडक्ट का उपयोग करने का अनुभव अच्छा रहा।',
+          'मुँह न खुलने की वजह से मैं अपनी मनपसंद चीज़ें भी नहीं खा पाता था। MU-KHOLA के नियमित उपयोग से अब जकड़न कम हुई है और सब आराम से खा पा रहा हूँ।',
       },
       {
         id: 'r3',
         author: 'प्रशांत देशमुख',
         image: './assets/aistudio/WhatsApp_Image_2026-12-22_at_12.32.54_PM_ea50a7ea.jpeg',
         quote:
-          'मुझे हमेशा यह समस्या रहती थी कि मुँह खोलने में सहजता महसूस नहीं होती थी। कई बार खाना खाना भी मुश्किल हो जाता था। MU-KHOLA के बारे में जाना और इसका उपयोग शुरू किया। मुझे इसका कैप्सूल फ़ॉर्मेट और पैकेजिंग बहुत अच्छी लगी। कुल मिलाकर प्रोडक्ट का अनुभव अच्छा रहा।',
+          'खाना खाते समय गालों में बहुत खिंचाव और तकलीफ़ रहती थी। MU-KHOLA शुरू करने के बाद अब बिना दर्द के आराम से खाना खा पा रहा हूँ।',
       },
       {
         id: 'r4',
         author: 'सुरेश रेड्डी',
         image: './assets/aistudio/WhatsApp_Image_2026-12-22_at_12.32.53_PM_a2b87859.jpeg',
         quote:
-          'MU-KHOLA का उपयोग करने का मेरा कुल मिलाकर अनुभव अच्छा रहा। शुरुआत में मैं इस प्रोडक्ट को लेकर थोड़ा अनिश्चित था, लेकिन इसके बारे में जानकारी लेने के बाद इसे आज़माया। कैप्सूल लेना आसान है और पैकेजिंग भी अच्छी है। प्रोडक्ट को लेकर मेरी समग्र राय सकारात्मक है।',
+          'मुँह कम खुलने से बात करने और खाना चबाने में हमेशा दिक्कत होती थी। अब मुँह खुलने में काफी सुधार है और काफी आराम महसूस हो रहा है।',
       },
       {
         id: 'r5',
         author: 'राहुल कुलकर्णी',
         image: './assets/aistudio/IMG_0860_b34691a7.jpeg',
         quote:
-          'लंबे समय से सुबह मुँह खोलने में जकड़न महसूस होती थी। MU-KHOLA के बारे में जानकर ऑर्डर किया और पैकेजिंग समय पर व सुरक्षित मिली। कैप्सूल लेना आसान है और नियमित उपयोग से मुझे अच्छा लग रहा है।',
+          'जबड़े में जकड़न की वजह से पसंदीदा खाना भी छोड़ना पड़ता था। MU-KHOLA के उपयोग के बाद अब जकड़न में बहुत राहत मिली है।',
       },
       {
         id: 'r6',
         author: 'मनीष अग्रवाल',
         image: './assets/aistudio/IMG_0861_ed434ea6.jpeg',
         quote:
-          'खाना खाते समय गालों में खिंचाव रहता था जिससे कई बार परेशानी होती थी। MU-KHOLA का उपयोग शुरू करने के बाद रोज़मर्रा के कामों में अच्छा आराम महसूस हो रहा है। प्रोडक्ट की गुणवत्ता और कैप्सूल फॉर्म दोनों अच्छे हैं।',
+          'पहले मुश्किल से दो उँगली मुँह खुलता था, जिससे खाना खाना भी कठिन था। MU-KHOLA लेने के बाद अब मुँह खुलने में अच्छा फर्क महसूस हो रहा है।',
       },
       {
         id: 'r7',
         author: 'संदीप नायर',
         image: './assets/aistudio/IMG_0862_3f7eae39.jpeg',
         quote:
-          'मैंने MU-KHOLA और Addict Beat स्प्रे दोनों एक साथ ऑर्डर किए थे। स्प्रे उपयोग करने में सुविधाजनक है और कैप्सूल के साथ इसका कॉम्बिनेशन बहुत अच्छा है। समय पर डिलीवरी और भरोसेमंद प्रोडक्ट से काफी संतुष्टि मिली।',
+          'गुटखा-तंबाकू की आदत और मुँह न खुलने की समस्या से बहुत परेशान था। MU-KHOLA और Addict Beat से अब दोनों समस्याओं में बड़ा आराम मिला है।',
       },
     ],
   };
@@ -112,7 +112,6 @@
     hi: {
       pageTitle: 'MU-KHOLA और Addict Beat | 100% आयुर्वेदिक',
       brandName: 'MU-KHOLA & Addict Beat',
-      topOfferBar: 'ऑनलाइन एडवांस पेमेंट पर ₹100–₹150 की तुरंत छूट! पूरे भारत में कैश ऑन डिलीवरी उपलब्ध',
       langLabel: 'भाषा चुनें:',
       inquiryBtn: 'पूछताछ / सुझाव',
       inquiryMessage: 'नमस्ते, मुझे MU-KHOLA और Addict Beat के बारे में पूछताछ / सुझाव चाहिए।',
@@ -243,8 +242,8 @@
       ],
       howToHeading: 'इस्तेमाल करने का आसान तरीका',
       steps: [
-        { badge: 'स्टेप 1', title: 'MU-KHOLA कैप्सूल', desc: 'सुबह और शाम भोजन के बाद 1-1 कैप्सूल गुनगुने पानी के साथ लें।' },
-        { badge: 'स्टेप 2', title: 'Addict Beat स्प्रे', desc: 'जब भी तंबाकू या गुटखा की तलब लगे, मुँह में 2-3 बार स्प्रे करें।' },
+        { badge: 'स्टेप 1', title: 'MU-KHOLA कैप्सूल', desc: 'सुबह और शाम भोजन से पहले 1-1 कैप्सूल गुनगुने पानी के साथ लें।' },
+        { badge: 'स्टेप 2', title: 'Addict Beat स्प्रे', desc: 'जब भी व्यसन की तलब लगे, मुँह में 2-3 बार स्प्रे करें।' },
         { badge: 'स्टेप 3', title: 'नियमित उपयोग करें', desc: 'अच्छे अनुभव के लिए रोज़ाना समय पर लें और पर्याप्त पानी पिएँ।' },
       ],
       faqHeading: 'अक्सर पूछे जाने वाले सवाल',
@@ -254,7 +253,6 @@
         { q: 'क्या यह पूरी तरह शाकाहारी और सुरक्षित है?', a: 'जी हाँ, यह 100% प्लांट-बेस्ड (शाकाहारी) और GMP व ISO प्रमाणित प्रोडक्ट है।' },
         { q: 'ऑर्डर कैसे करना है?', a: 'ऊपर अपने पसंद के पैक के नीचे हरे "WhatsApp पर ऑर्डर करें" बटन पर क्लिक करें — मैसेज अपने आप बन जाएगा, बस Send कर दें।' },
       ],
-      reviewsSpotlightTag: '★ सबसे पहले असली ग्राहकों के वीडियो और फ़ोटो रिव्यूज़ देखें ★',
       orderMsg: function (productTitle, qty, isAdvance, total) {
         var mode = isAdvance ? 'एडवांस पेमेंट (ऑनलाइन डिस्काउंट)' : 'कैश ऑन डिलीवरी (COD)';
         return (
@@ -536,9 +534,9 @@
           '" class="video-thumb" loading="lazy" />' +
           '</div>' +
           '<div class="video-card-body">' +
-          '<p class="review-quote">“' +
+          '<p class="review-quote">' +
           escapeHtml(v.quote) +
-          '”</p>' +
+          '</p>' +
           '<div class="video-card-footer">' +
           '<span class="review-user-name">' +
           escapeHtml(v.name) +
@@ -649,9 +647,9 @@
             '" class="photo-card-img" loading="lazy" />' +
             '</button>' +
             '<div class="photo-card-body">' +
-            '<blockquote class="review-quote">“' +
+            '<blockquote class="review-quote">' +
             escapeHtml(r.quote) +
-            '”</blockquote>' +
+            '</blockquote>' +
             '<figcaption class="photo-card-name">' +
             escapeHtml(r.author) +
             '</figcaption>' +
@@ -704,7 +702,6 @@
     document.documentElement.lang = state.lang;
     document.title = c.pageTitle;
 
-    setText('topOfferBar', c.topOfferBar);
     setText('headerBrandName', c.brandName);
     setText('headerOrderText', c.orderNowBtn);
     setText('floatingOrderText', c.orderNowBtn);
@@ -815,10 +812,8 @@
 
     // FAQ
     setText('faqHeading', c.faqHeading);
-    setText('faqOrderBtn', c.orderNowBtn);
 
-    // Reviews Spotlight Tag & CTA
-    setText('reviewsSpotlightTag', c.reviewsSpotlightTag);
+    // Reviews CTA
     setText('reviewsOrderBtn', c.orderNowBtn);
 
     renderProducts();
@@ -837,7 +832,7 @@
     var modal = document.getElementById('videoModal');
     var player = document.getElementById('modalVideoPlayer');
     setText('videoModalName', v.name);
-    setText('videoModalQuote', '“' + v.quote + '”');
+    setText('videoModalQuote', v.quote);
     if (player) {
       player.poster = v.thumbnail;
       player.src = v.videoUrl;
@@ -866,7 +861,7 @@
     var modal = document.getElementById('photoModal');
     var img = document.getElementById('modalPhotoImg');
     setText('photoModalName', r.author);
-    setText('photoModalQuote', '“' + r.quote + '”');
+    setText('photoModalQuote', r.quote);
     if (img) {
       img.src = r.image;
       img.alt = r.author;
