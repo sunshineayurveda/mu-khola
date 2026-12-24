@@ -822,6 +822,31 @@
     renderFaqs();
   }
 
+  var modalHistoryPushed = false;
+
+  function pushModalHistory(modalType) {
+    if (
+      !modalHistoryPushed &&
+      window.history &&
+      typeof window.history.pushState === 'function'
+    ) {
+      window.history.pushState({ modal: modalType }, '', window.location.href);
+      modalHistoryPushed = true;
+    }
+  }
+
+  function popModalHistory(fromPopState) {
+    if (!modalHistoryPushed) return;
+    modalHistoryPushed = false;
+    if (
+      fromPopState !== true &&
+      window.history &&
+      typeof window.history.back === 'function'
+    ) {
+      window.history.back();
+    }
+  }
+
   // Video Modal Controls
   function openVideoModal(idx) {
     var list = VIDEO_ITEMS[state.lang];
@@ -831,6 +856,7 @@
 
     var modal = document.getElementById('videoModal');
     var player = document.getElementById('modalVideoPlayer');
+    var wasOpen = Boolean(modal && !modal.hidden);
     setText('videoModalName', v.name);
     setText('videoModalQuote', v.quote);
     if (player) {
@@ -840,10 +866,14 @@
       player.play().catch(function () {});
     }
     if (modal) modal.hidden = false;
+    if (!wasOpen) {
+      pushModalHistory('video');
+    }
   }
 
-  function closeVideoModal() {
+  function closeVideoModal(fromPopState) {
     var modal = document.getElementById('videoModal');
+    var wasOpen = Boolean(modal && !modal.hidden);
     var player = document.getElementById('modalVideoPlayer');
     if (player) {
       player.pause();
@@ -852,6 +882,9 @@
     }
     if (modal) modal.hidden = true;
     state.activeVideoIdx = null;
+    if (wasOpen) {
+      popModalHistory(fromPopState);
+    }
   }
 
   // Photo Modal Controls
@@ -860,6 +893,7 @@
     if (!r) return;
     var modal = document.getElementById('photoModal');
     var img = document.getElementById('modalPhotoImg');
+    var wasOpen = Boolean(modal && !modal.hidden);
     setText('photoModalName', r.author);
     setText('photoModalQuote', r.quote);
     if (img) {
@@ -867,11 +901,18 @@
       img.alt = r.author;
     }
     if (modal) modal.hidden = false;
+    if (!wasOpen) {
+      pushModalHistory('photo');
+    }
   }
 
-  function closePhotoModal() {
+  function closePhotoModal(fromPopState) {
     var modal = document.getElementById('photoModal');
+    var wasOpen = Boolean(modal && !modal.hidden);
     if (modal) modal.hidden = true;
+    if (wasOpen) {
+      popModalHistory(fromPopState);
+    }
   }
 
   // Event Delegation & Initialization
@@ -937,6 +978,16 @@
     if (e.key === 'Escape') {
       closeVideoModal();
       closePhotoModal();
+    }
+  });
+
+  window.addEventListener('popstate', function () {
+    var vm = document.getElementById('videoModal');
+    var pm = document.getElementById('photoModal');
+    if ((vm && !vm.hidden) || (pm && !pm.hidden)) {
+      modalHistoryPushed = false;
+      if (vm && !vm.hidden) closeVideoModal(true);
+      if (pm && !pm.hidden) closePhotoModal(true);
     }
   });
 
